@@ -94,8 +94,9 @@ def lint():
 def compile_one(args):
     path, out, engine, tests = args
     obj = BUILD / (path.stem + ".o")
+    pch = ["-include-pch", str(BUILD / "Engine.pch")]
     mode = ["-c", "-o", str(obj)] if tests else ["-fsyntax-only"]
-    run = subprocess.run(["clang++", *FLAGS, "-O1", f"-I{out}", f"-I{engine}", f"-I{SHIM}", *mode, str(path)], capture_output=True, text=True)
+    run = subprocess.run(["clang++", *FLAGS, "-O1", *pch, f"-I{out}", f"-I{engine}", f"-I{SHIM}", *mode, str(path)], capture_output=True, text=True)
     return path, obj, run
 
 
@@ -106,6 +107,8 @@ def main():
     files = [p for p in sorted(out.rglob("*.cpp")) if not only_rules or p.parent.name in ("Rules", "Tests")]
     jobs = [(p, out, engine, p.parent.name in ("Rules", "Tests")) for p in files]
     objects, failed = [], False
+    # Every file starts with the same stand-in, so parse it once.
+    subprocess.run(["clang++", *FLAGS, "-O1", "-x", "c++-header", str(SHIM / "Engine.h"), "-o", str(BUILD / "Engine.pch")], check=True)
     with futures.ThreadPoolExecutor() as pool:
         for path, obj, run in pool.map(compile_one, jobs):
             if run.returncode:

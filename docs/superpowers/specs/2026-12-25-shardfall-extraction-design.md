@@ -3,12 +3,12 @@
 **Status:** approved in chat ("sounds right, add more options than the bare bones and run with it").
 
 ## Intent
-A third-person co-op extraction shooter for 1–3 friends, in Unreal Engine 5 with C++. The feeling to
+A third-person co-op extraction shooter for 1–4 players, in Unreal Engine 5 with C++. The feeling to
 protect: *do I grab one more thing, or leave now?* It is an original game set in the world of Shardfall
 Survivors. It shares a genre with other extraction shooters, not their names, places, machines, art or maps.
 
 ## Goals
-- Press Play on a fresh checkout and get a full loop: hideout → delve → loot → escape or die → hideout.
+- Compile a fresh checkout, press Play and get a full loop: hideout → delve → loot → escape or die → hideout.
 - Playable alone, and by friends over LAN or direct IP.
 - Numbers easy to find and change; rules testable without opening the editor.
 

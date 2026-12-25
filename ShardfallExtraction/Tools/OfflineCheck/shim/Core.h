@@ -52,6 +52,7 @@ public:
 	const TCHAR* operator*() const { return S.c_str(); }
 	int32 Len() const { return static_cast<int32>(S.size()); }
 	bool IsEmpty() const { return S.empty(); }
+	void Reset() { S.clear(); }
 	FString& operator+=(const FString& O) { S += O.S; return *this; }
 	friend FString operator+(const FString& A, const FString& B) { return FString(A.S + B.S); }
 	friend FString operator+(const FString& A, const TCHAR* B) { return FString(A.S + B); }
@@ -114,6 +115,7 @@ public:
 	int32 Add(const T& X) { D.push_back(X); return Num() - 1; }
 	int32 Add(T&& X) { D.push_back(std::move(X)); return Num() - 1; }
 	int32 AddUnique(const T& X) { if (!Contains(X)) { Add(X); } return 0; }
+	int32 AddDefaulted() { D.emplace_back(); return Num() - 1; }
 	T& AddDefaulted_GetRef() { D.emplace_back(); return Last(); }
 	template <typename... P> int32 Emplace(P&&... Ps) { D.emplace_back(std::forward<P>(Ps)...); return Num() - 1; }
 	void Append(const TArray& O) { D.insert(D.end(), O.D.begin(), O.D.end()); }
@@ -135,7 +137,7 @@ public:
 	template <typename P> const T* FindByPredicate(P Pred) const { for (const T& X : D) { if (Pred(X)) { return &X; } } return nullptr; }
 	template <typename P> T* FindByPredicate(P Pred) { for (T& X : D) { if (Pred(X)) { return &X; } } return nullptr; }
 	template <typename P> int32 IndexOfByPredicate(P Pred) const { for (int32 I = 0; I < Num(); ++I) { if (Pred((*this)[I])) { return I; } } return -1; }
-	int32 IndexOfByKey(const T& X) const { return IndexOfByPredicate([&](const T& Y) { return Y == X; }); }
+	template <typename U> int32 IndexOfByKey(const U& X) const { return IndexOfByPredicate([&](const T& Y) { return Y == X; }); }
 	template <typename P> void Sort(P Pred) { std::sort(D.begin(), D.end(), Pred); }
 	void Swap(int32 A1, int32 B) { std::swap(D[A1], D[B]); }
 	T* GetData() { return reinterpret_cast<T*>(D.data()); }
@@ -149,6 +151,8 @@ constexpr int32 INDEX_NONE = -1;
 template <typename K, typename Va> class TMap
 {
 public:
+	TMap() = default;
+	TMap(std::initializer_list<std::pair<const K, Va>> L) : D(L) {}
 	Va& Add(const K& Key, const Va& Value) { D[Key] = Value; return D[Key]; }
 	Va& FindOrAdd(const K& Key) { return D[Key]; }
 	Va* Find(const K& Key) { auto I = D.find(Key); return I == D.end() ? nullptr : &I->second; }

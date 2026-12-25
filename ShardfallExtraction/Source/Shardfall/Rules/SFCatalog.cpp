@@ -27,7 +27,7 @@ namespace SFCatalog
 			{ TEXT("gad_smoke"), TEXT("Fogpot"), TEXT("Thrown. Machines can't see through the smoke."), K::Gadget, R::Common, 0.4f, 4, 60 },
 			{ TEXT("gad_fire"), TEXT("Cinder Flask"), TEXT("Thrown. Leaves a pool of fire."), K::Gadget, R::Uncommon, 0.5f, 4, 95 },
 			{ TEXT("gad_decoy"), TEXT("Singing Stone"), TEXT("Thrown. Draws machines to its song."), K::Gadget, R::Common, 0.3f, 4, 55 },
-			{ TEXT("gad_ward"), TEXT("Folding Ward"), TEXT("Thrown. Unfolds into cover."), K::Gadget, R::Rare, 1.2f, 2, 180 },
+			{ TEXT("gad_ward"), TEXT("Folding Ward"), TEXT("Thrown. Unfolds into cover you can shoot through."), K::Gadget, R::Rare, 1.2f, 2, 180 },
 
 			{ TEXT("heal_bandage"), TEXT("Bandage"), TEXT("Restores 30 health."), K::Heal, R::Common, 0.1f, 5, 30 },
 			{ TEXT("heal_medkit"), TEXT("Field Kit"), TEXT("Restores 80 health. Takes a while."), K::Heal, R::Uncommon, 0.6f, 3, 120 },
@@ -99,7 +99,7 @@ namespace SFCatalog
 	{
 		using O = ESFOperative;
 		static const TArray<FSFOperativeDef> Table = {
-			{ O::Warden, TEXT("Warden"), TEXT("Bulwark"), TEXT("Raises a barrier that stops machines and their fire for 12 seconds."), TEXT("+25 shield"), 35.f, 25.f, 1.f, 1.f, 1.f, FLinearColor(0.85f, 0.65f, 0.2f) },
+			{ O::Warden, TEXT("Warden"), TEXT("Bulwark"), TEXT("Raises a barrier that stops machines and their fire for 12 seconds. You can shoot through it."), TEXT("+25 shield"), 35.f, 25.f, 1.f, 1.f, 1.f, FLinearColor(0.85f, 0.65f, 0.2f) },
 			{ O::Sparkcaller, TEXT("Sparkcaller"), TEXT("Shock Pulse"), TEXT("Stuns every machine nearby for 4 seconds."), TEXT("Reloads 20% faster"), 32.f, 0.f, 1.f, 0.8f, 1.f, FLinearColor(0.2f, 0.6f, 1.f) },
 			{ O::Emberwitch, TEXT("Emberwitch"), TEXT("Cinderfall"), TEXT("Hurls a pool of fire that burns for 9 seconds."), TEXT("+10% damage"), 28.f, 0.f, 1.1f, 1.f, 1.f, FLinearColor(1.f, 0.3f, 0.1f) },
 			{ O::Stormwright, TEXT("Stormwright"), TEXT("Gale Step"), TEXT("Leaps a long way forward on a gust of wind."), TEXT("+30% stamina"), 14.f, 0.f, 1.f, 1.f, 1.3f, FLinearColor(0.35f, 0.9f, 0.7f) },

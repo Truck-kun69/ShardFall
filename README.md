@@ -1,5 +1,7 @@
 # ShardFall
 
+Two games share this repository: **Shardfall Survivors** (below) and [**Shardfall: Extraction**](ShardfallExtraction/README.md), an Unreal Engine 5 co-op extraction shooter.
+
 **Shardfall Survivors** is a single-file browser survivor game (`index.html`). Open it in a browser, or serve the folder (`python3 -m http.server`) and visit `/index.html`.
 
 - Four heroes, four stages, a boss per stage, then a choice of portal: Golden Sanctuary (bank the run) or Crimson Rift (Endless Delve).
