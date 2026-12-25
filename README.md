@@ -1,6 +1,6 @@
 # ShardFall
 
-Two games share this repository: **Shardfall Survivors** (below) and [**Shardfall: Extraction**](ShardfallExtraction/README.md), an Unreal Engine 5 co-op extraction shooter.
+Looking for the Unreal Engine co-op extraction shooter? It lives in [ShardfallExtraction](https://github.com/Truck-kun69/ShardfallExtraction).
 
 **Shardfall Survivors** is a single-file browser survivor game (`index.html`). Open it in a browser, or serve the folder (`python3 -m http.server`) and visit `/index.html`.
 
