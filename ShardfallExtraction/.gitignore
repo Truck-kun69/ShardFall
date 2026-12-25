@@ -1,0 +1,13 @@
+.vs/
+.vscode/
+.idea/
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+*.sln
+*.slnx
+*.suo
+*.VC.db
+Tools/OfflineCheck/build/
